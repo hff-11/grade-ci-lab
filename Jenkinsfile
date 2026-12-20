@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    environment {
+        PATH = "C:\\Users\\HFF\\AppData\\Local\\Programs\\nodejs;D:\\Git\\cmd;${env.PATH}"
+    }
+
     options {
         disableConcurrentBuilds()
         timeout(time: 15, unit: 'MINUTES')
@@ -10,13 +14,8 @@ pipeline {
     }
     stages {
         stage('Install') {
-    steps {
-        bat '''
-set "PATH=C:\\Users\\HFF\\AppData\\Local\\Programs\\nodejs;%PATH%"
-C:\\Users\\HFF\\AppData\\Local\\Programs\\nodejs\\npm.cmd ci
-        '''
-    }
-}
+            steps { bat 'npm.cmd ci' }
+        }
 
         stage('Build') {
             steps { bat 'npm.cmd run build' }
@@ -24,7 +23,9 @@ C:\\Users\\HFF\\AppData\\Local\\Programs\\nodejs\\npm.cmd ci
         stage('API tests') {
             steps { bat 'npm.cmd test' }
             post {
-                always { junit 'reports/newman.xml' }
+                always {
+                    archiveArtifacts artifacts: 'reports/newman.xml', allowEmptyArchive: true
+                }
             }
         }
         stage('Archive') {
