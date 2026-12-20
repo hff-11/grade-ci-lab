@@ -24,6 +24,7 @@ pipeline {
             steps { bat 'npm.cmd test' }
             post {
                 always {
+                    junit 'reports/newman.xml'
                     archiveArtifacts artifacts: 'reports/newman.xml', allowEmptyArchive: true
                 }
             }
