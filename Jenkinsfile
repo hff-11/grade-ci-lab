@@ -10,8 +10,14 @@ pipeline {
     }
     stages {
         stage('Install') {
-            steps { bat 'npm.cmd ci' }
-        }
+    steps {
+        bat '''
+set "PATH=C:\\Users\\HFF\\AppData\\Local\\Programs\\nodejs;%PATH%"
+C:\\Users\\HFF\\AppData\\Local\\Programs\\nodejs\\npm.cmd ci
+        '''
+    }
+}
+
         stage('Build') {
             steps { bat 'npm.cmd run build' }
         }
